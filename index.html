@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>家务打卡</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFB347">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* 顶部标题 */
+        .header {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header .emoji {
+            font-size: 32px;
+        }
+
+        /* 积分卡片 */
+        .score-card {
+            background: white;
+            margin: 20px;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 179, 71, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .score-label {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-value {
+            font-size: 56px;
+            font-weight: bold;
+            color: #FF8C42;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(255, 140, 66, 0.2);
+        }
+
+        .score-unit {
+            font-size: 20px;
+            color: #FFB347;
+        }
+
+        /* 页面切换标签 */
+        .tabs {
+            display: flex;
+            background: white;
+            margin: 0 20px 20px;
+            border-radius: 15px;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 140, 66, 0.4);
+        }
+
+        /* 页面内容 */
+        .page {
+            display: none;
+            padding: 0 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 家务列表 */
+        .chores-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .chore-item {
+            background: white;
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 3px solid transparent;
+        }
+
+        .chore-item:active {
+            transform: scale(0.95);
+        }
+
+        .chore-item:hover {
+            border-color: #FFB347;
+            box-shadow: 0 6px 20px rgba(255, 179, 71, 0.25);
+        }
+
+        .chore-emoji {
+            font-size: 36px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .chore-name {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .chore-points {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFE4C4 0%, #FFD4A3 100%);
+            color: #FF8C42;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* 打卡记录 */
+        .history-list {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px dashed #eee;
+            animation: slideIn 0.3s ease;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .history-emoji {
+            font-size: 28px;
+            margin-right: 12px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .history-info {
+            flex: 1;
+        }
+
+        .history-name {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .history-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .history-points {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF8C42;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state .emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* 奖励列表 */
+        .rewards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reward-item {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease;
+            border: 3px solid transparent;
+        }
+
+        .reward-item.can-redeem {
+            border-color: #90EE90;
+            background: linear-gradient(135deg, #F0FFF0 0%, #FFFFFF 100%);
+        }
+
+        .reward-item.can-redeem:hover {
+            box-shadow: 0 6px 20px rgba(144, 238, 144, 0.3);
+        }
+
+        .reward-item.locked {
+            opacity: 0.7;
+        }
+
+        .reward-emoji {
+            font-size: 40px;
+            margin-right: 15px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .reward-info {
+            flex: 1;
+        }
+
+        .reward-name {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .reward-cost {
+            font-size: 14px;
+            color: #FF8C42;
+            font-weight: 500;
+        }
+
+        .reward-btn {
+            background: linear-gradient(135deg, #90EE90 0%, #7FDD7F 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(144, 238, 144, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .reward-btn:disabled {
+            background: #ddd;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .reward-btn:not(:disabled):active {
+            transform: scale(0.95);
+        }
+
+        /* 打卡动画 */
+        .check-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            pointer-events: none;
+            z-index: 1000;
+            animation: checkPop 0.8s ease forwards;
+        }
+
+        @keyframes checkPop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            30% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+            60% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        .points-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: 0 10px 40px rgba(255, 140, 66, 0.5);
+            animation: popupShow 1s ease forwards;
+        }
+
+        @keyframes popupShow {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            20% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            80% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+        }
+
+        /* 底部装饰 */
+        .footer-decoration {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            gap: 8px;
+        }
+
+        /* 重置按钮 */
+        .reset-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .reset-btn:active {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 兑换成功提示 */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 280px;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .success-title {
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .success-text {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .success-btn {
+            background: linear-gradient(135deg, #90EE90 0%, #7FDD7F 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button class="reset-btn" onclick="resetData()">🔄 重置</button>
+    
+    <div class="header">
+        <h1><span class="emoji">⭐</span> 家务打卡 <span class="emoji">⭐</span></h1>
+    </div>
+
+    <div class="score-card">
+        <div class="score-label">我的积分</div>
+        <div class="score-value"><span id="totalScore">0</span> <span class="score-unit">分</span></div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('chores')">📋 打卡</div>
+        <div class="tab" onclick="switchTab('history')">📜 记录</div>
+        <div class="tab" onclick="switchTab('rewards')">🎁 兑换</div>
+    </div>
+
+    <!-- 打卡页面 -->
+    <div id="chores-page" class="page active">
+        <div class="chores-grid" id="choresList"></div>
+    </div>
+
+    <!-- 记录页面 -->
+    <div id="history-page" class="page">
+        <div class="history-list" id="historyList">
+            <div class="empty-state">
+                <div class="emoji">📝</div>
+                <div>还没有打卡记录哦~</div>
+                <div style="font-size: 12px; margin-top: 10px;">快去完成第一个家务吧！</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 兑换页面 -->
+    <div id="rewards-page" class="page">
+        <div class="rewards-list" id="rewardsList"></div>
+    </div>
+
+    <div class="footer-decoration">
+        <span>🌟</span> 勤劳的小朋友最棒！<span>🌟</span>
+    </div>
+
+    <script>
+        // 家务数据
+        const chores = [
+            { id: 1, name: '整理玩具和书本', points: 2, emoji: '🧸' },
+            { id: 2, name: '给植物浇水', points: 2, emoji: '🌱' },
+            { id: 3, name: '饭后擦桌子', points: 3, emoji: '🧽' },
+            { id: 4, name: '自己叠衣服', points: 3, emoji: '👕' },
+            { id: 5, name: '帮忙倒垃圾', points: 2, emoji: '🗑️' },
+            { id: 6, name: '扫地', points: 5, emoji: '🧹' },
+            { id: 7, name: '清洗水果', points: 3, emoji: '🍎' },
+            { id: 8, name: '宠物喂食加水', points: 4, emoji: '🐾' },
+            { id: 9, name: '整理书包学习用品', points: 2, emoji: '🎒' },
+            { id: 10, name: '桌面除尘', points: 3, emoji: '✨' }
+        ];
+
+        // 奖励数据
+        const rewards = [
+            { id: 1, name: '30分钟游戏时间', points: 20, emoji: '🎮' },
+            { id: 2, name: '家庭电影夜', points: 30, emoji: '🎬' },
+            { id: 3, name: '小玩具/游戏车', points: 50, emoji: '🚗' }
+        ];
+
+        // 数据存储
+        let appData = {
+            totalScore: 0,
+            history: []
+        };
+
+        // 初始化
+        function init() {
+            loadData();
+            renderChores();
+            renderRewards();
+            updateScore();
+        }
+
+        // 加载数据
+        function loadData() {
+            const saved = localStorage.getItem('choresAppData');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+        }
+
+        // 保存数据
+        function saveData() {
+            localStorage.setItem('choresAppData', JSON.stringify(appData));
+        }
+
+        // 重置数据
+        function resetData() {
+            if (confirm('确定要重置所有数据吗？积分和记录都会清空哦！')) {
+                appData = { totalScore: 0, history: [] };
+                saveData();
+                updateScore();
+                renderHistory();
+                renderRewards();
+                showNotification('🗑️ 数据已重置', '可以重新开始打卡啦！');
+            }
+        }
+
+        // 更新积分显示
+        function updateScore() {
+            document.getElementById('totalScore').textContent = appData.totalScore;
+        }
+
+        // 渲染家务列表
+        function renderChores() {
+            const container = document.getElementById('choresList');
+            container.innerHTML = chores.map(chore => `
+                <div class="chore-item" onclick="checkIn(${chore.id})">
+                    <span class="chore-emoji">${chore.emoji}</span>
+                    <div class="chore-name">${chore.name}</div>
+                    <span class="chore-points">+${chore.points}分</span>
+                </div>
+            `).join('');
+        }
+
+        // 打卡
+        function checkIn(choreId) {
+            const chore = chores.find(c => c.id === choreId);
+            if (!chore) return;
+
+            // 添加积分
+            appData.totalScore += chore.points;
+            
+            // 添加记录
+            const record = {
+                id: Date.now(),
+                choreId: chore.id,
+                choreName: chore.name,
+                points: chore.points,
+                emoji: chore.emoji,
+                time: new Date().toLocaleString('zh-CN', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            appData.history.unshift(record);
+
+            // 保存并更新
+            saveData();
+            updateScore();
+
+            // 显示动画
+            showCheckAnimation(chore.emoji);
+            showPointsPopup(`+${chore.points}`);
+
+            // 刷新记录页面（如果在后台）
+            if (document.getElementById('history-page').classList.contains('active')) {
+                renderHistory();
+            }
+        }
+
+        // 显示打卡动画
+        function showCheckAnimation(emoji) {
+            const anim = document.createElement('div');
+            anim.className = 'check-animation';
+            anim.textContent = emoji;
+            document.body.appendChild(anim);
+            setTimeout(() => anim.remove(), 800);
+        }
+
+        // 显示积分弹窗
+        function showPointsPopup(text) {
+            const popup = document.createElement('div');
+            popup.className = 'points-popup';
+            popup.textContent = text;
+            document.body.appendChild(popup);
+            setTimeout(() => popup.remove(), 1000);
+        }
+
+        // 渲染记录列表
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            
+            if (appData.history.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="emoji">📝</div>
+                        <div>还没有打卡记录哦~</div>
+                        <div style="font-size: 12px; margin-top: 10px;">快去完成第一个家务吧！</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = appData.history.map(record => `
+                <div class="history-item">
+                    <span class="history-emoji">${record.emoji}</span>
+                    <div class="history-info">
+                        <div class="history-name">${record.choreName}</div>
+                        <div class="history-time">${record.time}</div>
+                    </div>
+                    <span class="history-points">+${record.points}</span>
+                </div>
+            `).join('');
+        }
+
+        // 渲染奖励列表
+        function renderRewards() {
+            const container = document.getElementById('rewardsList');
+            container.innerHTML = rewards.map(reward => {
+                const canRedeem = appData.totalScore >= reward.points;
+                return `
+                    <div class="reward-item ${canRedeem ? 'can-redeem' : 'locked'}">
+                        <span class="reward-emoji">${reward.emoji}</span>
+                        <div class="reward-info">
+                            <div class="reward-name">${reward.name}</div>
+                            <div class="reward-cost">需要 ${reward.points} 积分</div>
+                        </div>
+                        <button class="reward-btn" ${canRedeem ? '' : 'disabled'} onclick="redeemReward(${reward.id})">
+                            ${canRedeem ? '兑换' : '🔒'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 兑换奖励
+        function redeemReward(rewardId) {
+            const reward = rewards.find(r => r.id === rewardId);
+            if (!reward || appData.totalScore < reward.points) return;
+
+            if (!confirm(`确定要兑换"${reward.name}"吗？将扣除 ${reward.points} 积分。`)) {
+                return;
+            }
+
+            // 扣除积分
+            appData.totalScore -= reward.points;
+            
+            // 添加兑换记录
+            const record = {
+                id: Date.now(),
+                choreName: `兑换: ${reward.name}`,
+                points: -reward.points,
+                emoji: reward.emoji,
+                time: new Date().toLocaleString('zh-CN', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            appData.history.unshift(record);
+
+            // 保存并更新
+            saveData();
+            updateScore();
+            renderRewards();
+            renderHistory();
+
+            // 显示成功提示
+            showSuccessModal(reward);
+        }
+
+        // 显示兑换成功弹窗
+        function showSuccessModal(reward) {
+            const modal = document.createElement('div');
+            modal.className = 'success-modal';
+            modal.innerHTML = `
+                <div class="success-content">
+                    <div class="success-emoji">${reward.emoji}</div>
+                    <div class="success-title">兑换成功！</div>
+                    <div class="success-text">你成功兑换了<br><b>${reward.name}</b></div>
+                    <button class="success-btn" onclick="this.closest('.success-modal').remove()">太棒了！</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 显示通知
+        function showNotification(title, text) {
+            const modal = document.createElement('div');
+            modal.className = 'success-modal';
+            modal.innerHTML = `
+                <div class="success-content">
+                    <div class="success-title">${title}</div>
+                    <div class="success-text">${text}</div>
+                    <button class="success-btn" onclick="this.closest('.success-modal').remove()">知道了</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // 切换页面
+        function switchTab(tab) {
+            // 更新标签样式
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // 更新页面显示
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            if (tab === 'chores') {
+                document.getElementById('chores-page').classList.add('active');
+            } else if (tab === 'history') {
+                document.getElementById('history-page').classList.add('active');
+                renderHistory();
+            } else if (tab === 'rewards') {
+                document.getElementById('rewards-page').classList.add('active');
+                renderRewards();
+            }
+        }
+
+        // 启动应用
+        init();
+    </script>
+</body>
+</html>
