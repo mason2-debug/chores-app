@@ -389,6 +389,421 @@
             gap: 8px;
         }
 
+        /* 密码弹窗 */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            animation: scaleIn 0.3s ease;
+        }
+
+        .password-title {
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .password-hint {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #FFB347;
+            border-radius: 15px;
+            outline: none;
+            margin-bottom: 15px;
+            letter-spacing: 8px;
+        }
+
+        .password-input:focus {
+            border-color: #FF8C42;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+        }
+
+        .password-error {
+            color: #FF6B6B;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 20px;
+        }
+
+        .password-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .password-btn-confirm {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            color: white;
+        }
+
+        .password-btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .password-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 登录页面 */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .login-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE4C4 100%);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .user-item:hover {
+            border-color: #FFB347;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 179, 71, 0.3);
+        }
+
+        .user-item:active {
+            transform: scale(0.98);
+        }
+
+        .user-avatar {
+            font-size: 32px;
+            margin-right: 15px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+            text-align: left;
+        }
+
+        .user-score {
+            font-size: 14px;
+            color: #FF8C42;
+            font-weight: bold;
+        }
+
+        .login-divider {
+            color: #ccc;
+            font-size: 14px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 1px;
+            background: #eee;
+        }
+
+        .login-divider::before {
+            left: 20px;
+        }
+
+        .login-divider::after {
+            right: 20px;
+        }
+
+        .add-user-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-user-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 弹窗 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            animation: scaleIn 0.3s ease;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #FFB347;
+            border-radius: 15px;
+            outline: none;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-input:focus {
+            border-color: #FF8C42;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            color: white;
+        }
+
+        .modal-btn.cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 主应用页面 */
+        .app-page {
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .back-btn:active {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .user-info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        /* 设置按钮 */
+        .settings-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .settings-btn:active {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 设置页面 */
+        .settings-page {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-label {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .settings-value {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 28px;
+            background: #ddd;
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(22px);
+        }
+
         /* 重置按钮 */
         .reset-btn {
             position: fixed;
@@ -437,6 +852,176 @@
             to { transform: scale(1); opacity: 1; }
         }
 
+        /* 震动动画 */
+        /* 管理家务页面 */
+        .manage-chores-page {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .manage-chores-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .manage-chores-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .add-chore-btn {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-chore-btn:active {
+            transform: scale(0.95);
+        }
+
+        .chore-list-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 12px;
+        }
+
+        .chore-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .chore-list-emoji {
+            font-size: 28px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .chore-list-info {
+            flex: 1;
+        }
+
+        .chore-list-name {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .chore-list-points {
+            font-size: 13px;
+            color: #FF8C42;
+        }
+
+        .chore-list-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chore-list-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chore-list-btn.edit {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .chore-list-btn.delete {
+            background: #FFEBEE;
+            color: #D32F2F;
+        }
+
+        .chore-list-btn:active {
+            transform: scale(0.95);
+        }
+
+        .empty-chores {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-chores .emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* 编辑家务弹窗 */
+        .edit-modal .modal-content {
+            max-width: 350px;
+        }
+
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .edit-form label {
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .edit-form input {
+            padding: 12px;
+            border: 2px solid #FFB347;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .edit-form input:focus {
+            border-color: #FF8C42;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+        }
+
+        .emoji-picker {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .emoji-option {
+            font-size: 28px;
+            padding: 8px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .emoji-option:hover {
+            border-color: #FFB347;
+            background: #FFF8E7;
+        }
+
+        .emoji-option.selected {
+            border-color: #FF8C42;
+            background: #FFE4C4;
+        }
+
         .success-emoji {
             font-size: 60px;
             margin-bottom: 15px;
@@ -467,42 +1052,134 @@
     </style>
 </head>
 <body>
-    <button class="reset-btn" onclick="resetData()">🔄 重置</button>
-    
-    <div class="header">
-        <h1><span class="emoji">⭐</span> 家务打卡 <span class="emoji">⭐</span></h1>
+    <div class="login-page" id="login-page">
+        <div class="login-card">
+            <div class="login-emoji">🏠</div>
+            <div class="login-title">家务打卡</div>
+            <div class="login-subtitle">请选择用户登录</div>
+            <div class="user-list" id="userList"></div>
+            <div class="login-divider">或</div>
+            <button class="add-user-btn" onclick="showAddUser()">➕ 添加新用户</button>
+        </div>
     </div>
 
-    <div class="score-card">
-        <div class="score-label">我的积分</div>
-        <div class="score-value"><span id="totalScore">0</span> <span class="score-unit">分</span></div>
-    </div>
-
-    <div class="tabs">
-        <div class="tab active" onclick="switchTab('chores')">📋 打卡</div>
-        <div class="tab" onclick="switchTab('history')">📜 记录</div>
-        <div class="tab" onclick="switchTab('rewards')">🎁 兑换</div>
-    </div>
-
-    <!-- 打卡页面 -->
-    <div id="chores-page" class="page active">
-        <div class="chores-grid" id="choresList"></div>
-    </div>
-
-    <!-- 记录页面 -->
-    <div id="history-page" class="page">
-        <div class="history-list" id="historyList">
-            <div class="empty-state">
-                <div class="emoji">📝</div>
-                <div>还没有打卡记录哦~</div>
-                <div style="font-size: 12px; margin-top: 10px;">快去完成第一个家务吧！</div>
+    <!-- 添加用户弹窗 -->
+    <div class="modal" id="addUserModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-title">添加新用户</div>
+            <input type="text" class="modal-input" id="newUserName" placeholder="输入用户名" maxlength="10">
+            <div class="modal-btns">
+                <button class="modal-btn cancel" onclick="hideAddUser()">取消</button>
+                <button class="modal-btn confirm" onclick="addUser()">确认</button>
             </div>
         </div>
     </div>
 
-    <!-- 兑换页面 -->
-    <div id="rewards-page" class="page">
-        <div class="rewards-list" id="rewardsList"></div>
+    <!-- 主应用页面 -->
+    <div class="app-page" id="app-page" style="display: none;">
+        <button class="back-btn" onclick="logout()">👤 切换用户</button>
+        <div class="user-info">
+            <span id="currentUserName">用户</span>
+        </div>
+        <div class="header">
+            <h1><span class="emoji">⭐</span> 家务打卡 <span class="emoji">⭐</span></h1>
+        </div>
+
+        <div class="score-card">
+            <div class="score-label">我的积分</div>
+            <div class="score-value"><span id="totalScore">0</span> <span class="score-unit">分</span></div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('chores')">📋 打卡</div>
+            <div class="tab" onclick="switchTab('history')">📜 记录</div>
+            <div class="tab" onclick="switchTab('rewards')">🎁 兑换</div>
+            <div class="tab" onclick="switchTab('settings')">⚙️ 设置</div>
+        </div>
+
+        <!-- 打卡页面 -->
+        <div id="chores-page" class="page active">
+            <div class="chores-grid" id="choresList"></div>
+        </div>
+
+        <!-- 记录页面 -->
+        <div id="history-page" class="page">
+            <div class="history-list" id="historyList">
+                <div class="empty-state">
+                    <div class="emoji">📝</div>
+                    <div>还没有打卡记录哦~</div>
+                    <div style="font-size: 12px; margin-top: 10px;">快去完成第一个家务吧！</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 兑换页面 -->
+        <div id="rewards-page" class="page">
+            <div class="rewards-list" id="rewardsList"></div>
+        </div>
+
+        <!-- 设置页面 -->
+        <div id="settings-page" class="page">
+            <div class="settings-page">
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">🔒 打卡密码保护</div>
+                        <div class="settings-value">打卡和兑换需要密码</div>
+                    </div>
+                    <div class="toggle-switch active" id="passwordToggle" onclick="togglePassword()"></div>
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">🔑 修改密码</div>
+                        <div class="settings-value">当前密码: ****</div>
+                    </div>
+                    <button class="password-btn password-btn-confirm" style="padding: 8px 20px;" onclick="changePassword()">修改</button>
+                </div>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">📋 管理家务</div>
+                        <div class="settings-value">添加/删除/修改家务</div>
+                    </div>
+                    <button class="password-btn password-btn-confirm" style="padding: 8px 20px;" onclick="showManageChores()">管理</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理家务页面 -->
+    <div id="manage-chores-page" class="page">
+        <div class="manage-chores-page">
+            <div class="manage-chores-header">
+                <div class="manage-chores-title">📋 管理家务</div>
+                <button class="add-chore-btn" onclick="showAddChore()">➕ 添加</button>
+            </div>
+            <div id="manageChoresList">
+                <div class="empty-chores">
+                    <div class="emoji">📝</div>
+                    <div>还没有家务项目</div>
+                    <div style="font-size: 12px; margin-top: 10px;">点击上方按钮添加第一个家务</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑/添加家务弹窗 -->
+    <div class="modal edit-modal" id="editChoreModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-title" id="editChoreTitle">添加家务</div>
+            <div class="edit-form">
+                <label>家务名称</label>
+                <input type="text" id="editChoreName" placeholder="例如：整理房间" maxlength="20">
+                <label>积分</label>
+                <input type="number" id="editChorePoints" placeholder="例如：5" min="1" max="100">
+                <label>选择图标</label>
+                <div class="emoji-picker" id="emojiPicker"></div>
+            </div>
+            <div class="modal-btns">
+                <button class="modal-btn cancel" onclick="hideEditChore()">取消</button>
+                <button class="modal-btn confirm" onclick="saveChore()">保存</button>
+            </div>
+        </div>
     </div>
 
     <div class="footer-decoration">
@@ -510,8 +1187,14 @@
     </div>
 
     <script>
-        // 家务数据
-        const chores = [
+        // 家务数据（从本地存储加载）
+        let chores = [];
+
+        // 可用图标
+        const availableEmojis = ['🧸', '🌱', '🧽', '👕', '🗑️', '🧹', '🍎', '🐾', '🎒', '✨', '📚', '🌸', '🎨', '🎵', '🏃', '🍽️', '🥗', '🧺', '🚿', '🛏️', '🪟', '🌻', '🐱', '🐶', '🦜', '🐟', '🌳', '🌍', '♻️', '💡'];
+
+        // 默认家务
+        const defaultChores = [
             { id: 1, name: '整理玩具和书本', points: 2, emoji: '🧸' },
             { id: 2, name: '给植物浇水', points: 2, emoji: '🌱' },
             { id: 3, name: '饭后擦桌子', points: 3, emoji: '🧽' },
@@ -531,31 +1214,371 @@
             { id: 3, name: '小玩具/游戏车', points: 50, emoji: '🚗' }
         ];
 
+        // 默认配置
+        const defaultConfig = {
+            password: '1234',
+            passwordEnabled: true
+        };
+
+        let config = { ...defaultConfig };
+
+        // 用户数据
+        let users = [];
+        let currentUser = null;
+
+        // 待执行的打卡/兑换操作
+        let pendingAction = null;
+        let pendingData = null;
+
         // 数据存储
         let appData = {
             totalScore: 0,
             history: []
         };
 
-        // 初始化
-        function init() {
-            loadData();
+        // 加载配置
+        function loadConfig() {
+            const saved = localStorage.getItem('choresAppConfig');
+            if (saved) {
+                config = { ...defaultConfig, ...JSON.parse(saved) };
+            }
+        }
+
+        // 保存配置
+        function saveConfig() {
+            localStorage.setItem('choresAppConfig', JSON.stringify(config));
+        }
+
+        // 加载用户数据
+        function loadUsers() {
+            const saved = localStorage.getItem('choresAppUsers');
+            if (saved) {
+                users = JSON.parse(saved);
+            }
+        }
+
+        // 保存用户数据
+        function saveUsers() {
+            localStorage.setItem('choresAppUsers', JSON.stringify(users));
+        }
+
+        // 加载当前用户
+        function loadCurrentUser() {
+            const saved = localStorage.getItem('choresAppCurrentUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                return true;
+            }
+            return false;
+        }
+
+        // 保存当前用户
+        function saveCurrentUser() {
+            if (currentUser) {
+                localStorage.setItem('choresAppCurrentUser', JSON.stringify(currentUser));
+            }
+        }
+
+        // 获取用户数据
+        function getUserData(userId) {
+            const saved = localStorage.getItem(`choresAppData_${userId}`);
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            return { totalScore: 0, history: [] };
+        }
+
+        // 保存用户数据
+        function saveUserData(userId, data) {
+            localStorage.setItem(`choresAppData_${userId}`, JSON.stringify(data));
+        }
+
+        // 渲染用户列表
+        function renderUserList() {
+            const container = document.getElementById('userList');
+            if (users.length === 0) {
+                container.innerHTML = '<div style="color: #999; padding: 20px;">还没有用户，请添加第一个用户</div>';
+                return;
+            }
+            
+            container.innerHTML = users.map(user => {
+                const userData = getUserData(user.id);
+                return `
+                    <div class="user-item" onclick="loginUser(${user.id})">
+                        <span class="user-avatar">👤</span>
+                        <span class="user-name">${user.name}</span>
+                        <span class="user-score">${userData.totalScore}分</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 显示添加用户弹窗
+        function showAddUser() {
+            document.getElementById('addUserModal').style.display = 'flex';
+            document.getElementById('newUserName').value = '';
+            setTimeout(() => document.getElementById('newUserName').focus(), 100);
+        }
+
+        // 隐藏添加用户弹窗
+        function hideAddUser() {
+            document.getElementById('addUserModal').style.display = 'none';
+        }
+
+        // 添加用户
+        function addUser() {
+            const name = document.getElementById('newUserName').value.trim();
+            if (!name) {
+                alert('请输入用户名！');
+                return;
+            }
+            
+            const user = {
+                id: Date.now(),
+                name: name,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(user);
+            saveUsers();
+            
+            // 初始化用户数据
+            saveUserData(user.id, { totalScore: 0, history: [] });
+            
+            hideAddUser();
+            renderUserList();
+        }
+
+        // 登录用户
+        function loginUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            currentUser = user;
+            saveCurrentUser();
+            
+            // 加载用户数据
+            appData = getUserData(user.id);
+            
+            // 显示应用页面
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('app-page').style.display = 'block';
+            document.getElementById('currentUserName').textContent = user.name;
+            
+            // 初始化应用
+            loadConfig();
             renderChores();
             renderRewards();
             updateScore();
         }
 
+        // 退出登录
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('choresAppCurrentUser');
+            appData = { totalScore: 0, history: [] };
+            
+            document.getElementById('app-page').style.display = 'none';
+            document.getElementById('login-page').style.display = 'flex';
+            
+            renderUserList();
+        }
+
+        // 初始化
+        function init() {
+            loadUsers();
+            loadConfig();
+            loadChores();
+            
+            if (loadCurrentUser()) {
+                // 有登录用户，直接显示应用
+                loginUser(currentUser.id);
+            } else {
+                // 显示登录页面
+                document.getElementById('login-page').style.display = 'flex';
+                document.getElementById('app-page').style.display = 'none';
+                renderUserList();
+            }
+        }
+
+        // 加载家务数据
+        function loadChores() {
+            const saved = localStorage.getItem('choresAppChores');
+            if (saved) {
+                chores = JSON.parse(saved);
+            } else {
+                chores = [...defaultChores];
+                saveChores();
+            }
+        }
+
+        // 保存家务数据
+        function saveChores() {
+            localStorage.setItem('choresAppChores', JSON.stringify(chores));
+        }
+
+        // 显示管理家务页面
+        function showManageChores() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('manage-chores-page').classList.add('active');
+            renderManageChoresList();
+        }
+
+        // 渲染管理家务列表
+        function renderManageChoresList() {
+            const container = document.getElementById('manageChoresList');
+            if (chores.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-chores">
+                        <div class="emoji">📝</div>
+                        <div>还没有家务项目</div>
+                        <div style="font-size: 12px; margin-top: 10px;">点击上方按钮添加第一个家务</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = chores.map(chore => `
+                <div class="chore-list-item">
+                    <span class="chore-list-emoji">${chore.emoji}</span>
+                    <div class="chore-list-info">
+                        <div class="chore-list-name">${chore.name}</div>
+                        <div class="chore-list-points">${chore.points} 积分</div>
+                    </div>
+                    <div class="chore-list-actions">
+                        <button class="chore-list-btn edit" onclick="editChore(${chore.id})">编辑</button>
+                        <button class="chore-list-btn delete" onclick="deleteChore(${chore.id})">删除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 当前编辑的家务ID
+        let editingChoreId = null;
+        let selectedEmoji = '🧸';
+
+        // 显示添加家务弹窗
+        function showAddChore() {
+            editingChoreId = null;
+            document.getElementById('editChoreTitle').textContent = '添加家务';
+            document.getElementById('editChoreName').value = '';
+            document.getElementById('editChorePoints').value = '';
+            selectedEmoji = '🧸';
+            renderEmojiPicker();
+            document.getElementById('editChoreModal').style.display = 'flex';
+        }
+
+        // 显示编辑家务弹窗
+        function editChore(choreId) {
+            const chore = chores.find(c => c.id === choreId);
+            if (!chore) return;
+
+            editingChoreId = choreId;
+            document.getElementById('editChoreTitle').textContent = '编辑家务';
+            document.getElementById('editChoreName').value = chore.name;
+            document.getElementById('editChorePoints').value = chore.points;
+            selectedEmoji = chore.emoji;
+            renderEmojiPicker();
+            document.getElementById('editChoreModal').style.display = 'flex';
+        }
+
+        // 隐藏编辑家务弹窗
+        function hideEditChore() {
+            document.getElementById('editChoreModal').style.display = 'none';
+            editingChoreId = null;
+        }
+
+        // 渲染图标选择器
+        function renderEmojiPicker() {
+            const container = document.getElementById('emojiPicker');
+            container.innerHTML = availableEmojis.map(emoji => `
+                <div class="emoji-option ${emoji === selectedEmoji ? 'selected' : ''}" onclick="selectEmoji('${emoji}')">${emoji}</div>
+            `).join('');
+        }
+
+        // 选择图标
+        function selectEmoji(emoji) {
+            selectedEmoji = emoji;
+            renderEmojiPicker();
+        }
+
+        // 保存家务
+        function saveChore() {
+            const name = document.getElementById('editChoreName').value.trim();
+            const points = parseInt(document.getElementById('editChorePoints').value);
+
+            if (!name) {
+                alert('请输入家务名称！');
+                return;
+            }
+
+            if (!points || points < 1 || points > 100) {
+                alert('请输入有效的积分（1-100）！');
+                return;
+            }
+
+            if (editingChoreId) {
+                // 编辑现有家务
+                const index = chores.findIndex(c => c.id === editingChoreId);
+                if (index !== -1) {
+                    chores[index] = {
+                        ...chores[index],
+                        name: name,
+                        points: points,
+                        emoji: selectedEmoji
+                    };
+                }
+            } else {
+                // 添加新家务
+                const newChore = {
+                    id: Date.now(),
+                    name: name,
+                    points: points,
+                    emoji: selectedEmoji
+                };
+                chores.push(newChore);
+            }
+
+            saveChores();
+            hideEditChore();
+            renderManageChoresList();
+            renderChores(); // 更新打卡页面的家务列表
+
+            showNotification(
+                editingChoreId ? '✏️ 家务已更新' : '➕ 家务已添加',
+                editingChoreId ? '家务信息已成功修改' : '新家务已添加到列表'
+            );
+        }
+
+        // 删除家务
+        function deleteChore(choreId) {
+            const chore = chores.find(c => c.id === choreId);
+            if (!chore) return;
+
+            if (!confirm(`确定要删除"${chore.name}"吗？相关的打卡记录将保留，但无法再打卡此项。`)) {
+                return;
+            }
+
+            chores = chores.filter(c => c.id !== choreId);
+            saveChores();
+            renderManageChoresList();
+            renderChores(); // 更新打卡页面的家务列表
+
+            showNotification('🗑️ 家务已删除', `"${chore.name}"已从列表中移除`);
+        }
+
         // 加载数据
         function loadData() {
-            const saved = localStorage.getItem('choresAppData');
-            if (saved) {
-                appData = JSON.parse(saved);
+            if (currentUser) {
+                appData = getUserData(currentUser.id);
             }
         }
 
         // 保存数据
         function saveData() {
-            localStorage.setItem('choresAppData', JSON.stringify(appData));
+            if (currentUser) {
+                saveUserData(currentUser.id, appData);
+            }
         }
 
         // 重置数据
@@ -592,6 +1615,19 @@
             const chore = chores.find(c => c.id === choreId);
             if (!chore) return;
 
+            // 如果密码保护开启，先验证密码
+            if (config.passwordEnabled) {
+                pendingAction = 'checkIn';
+                pendingData = chore;
+                showPasswordModal();
+                return;
+            }
+
+            doCheckIn(chore);
+        }
+
+        // 执行打卡
+        function doCheckIn(chore) {
             // 添加积分
             appData.totalScore += chore.points;
             
@@ -699,6 +1735,19 @@
                 return;
             }
 
+            // 如果密码保护开启，先验证密码
+            if (config.passwordEnabled) {
+                pendingAction = 'redeem';
+                pendingData = reward;
+                showPasswordModal();
+                return;
+            }
+
+            doRedeemReward(reward);
+        }
+
+        // 执行兑换
+        function doRedeemReward(reward) {
             // 扣除积分
             appData.totalScore -= reward.points;
             
@@ -756,6 +1805,145 @@
             document.body.appendChild(modal);
         }
 
+        // 显示密码弹窗
+        function showPasswordModal() {
+            // 如果已存在则移除
+            const existing = document.querySelector('.password-modal');
+            if (existing) existing.remove();
+
+            const modal = document.createElement('div');
+            modal.className = 'password-modal';
+            modal.innerHTML = `
+                <div class="password-content">
+                    <div class="password-title">🔒 需要家长密码</div>
+                    <div class="password-hint">请输入密码才能继续操作</div>
+                    <input type="password" class="password-input" id="passwordInput" placeholder="****" maxlength="4" inputmode="numeric">
+                    <div class="password-error" id="passwordError"></div>
+                    <div class="password-btns">
+                        <button class="password-btn password-btn-cancel" onclick="closePasswordModal()">取消</button>
+                        <button class="password-btn password-btn-confirm" onclick="verifyPassword()">确认</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // 自动聚焦输入框
+            setTimeout(() => {
+                document.getElementById('passwordInput').focus();
+            }, 100);
+
+            // 监听回车
+            document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    verifyPassword();
+                }
+            });
+        }
+
+        // 关闭密码弹窗
+        function closePasswordModal() {
+            const modal = document.querySelector('.password-modal');
+            if (modal) modal.remove();
+            pendingAction = null;
+            pendingData = null;
+        }
+
+        // 验证密码
+        function verifyPassword() {
+            const input = document.getElementById('passwordInput');
+            const error = document.getElementById('passwordError');
+            const value = input.value;
+
+            if (value === config.password) {
+                // 密码正确 - 先保存待执行的操作，再关闭弹窗
+                const action = pendingAction;
+                const data = pendingData;
+                
+                // 关闭弹窗
+                closePasswordModal();
+                
+                // 执行待处理的操作
+                if (action === 'checkIn' && data) {
+                    doCheckIn(data);
+                } else if (action === 'redeem' && data) {
+                    doRedeemReward(data);
+                } else if (action === 'settings') {
+                    showSettingsPage();
+                }
+            } else {
+                // 密码错误
+                error.textContent = '❌ 密码错误，请重试';
+                input.value = '';
+                input.focus();
+                
+                // 震动效果
+                input.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    input.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // 显示设置页面
+        function showSettingsPage() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('settings-page').classList.add('active');
+            updateSettingsUI();
+        }
+
+        // 显示设置（需要密码）
+        function showSettings() {
+            if (config.passwordEnabled) {
+                pendingAction = 'settings';
+                showPasswordModal();
+            } else {
+                showSettingsPage();
+            }
+        }
+
+        // 切换密码保护
+        function togglePassword() {
+            const toggle = document.getElementById('passwordToggle');
+            config.passwordEnabled = !config.passwordEnabled;
+            toggle.classList.toggle('active', config.passwordEnabled);
+            saveConfig();
+            
+            showNotification(
+                config.passwordEnabled ? '🔒 密码保护已开启' : '🔓 密码保护已关闭',
+                config.passwordEnabled ? '打卡和兑换需要输入密码' : '任何人都可以打卡和兑换'
+            );
+        }
+
+        // 修改密码
+        function changePassword() {
+            const newPassword = prompt('请输入新密码（4位数字）：');
+            if (!newPassword) return;
+            
+            if (!/^\d{4}$/.test(newPassword)) {
+                alert('密码必须是4位数字！');
+                return;
+            }
+            
+            const confirm = prompt('请再次输入新密码确认：');
+            if (confirm !== newPassword) {
+                alert('两次输入的密码不一致！');
+                return;
+            }
+            
+            config.password = newPassword;
+            saveConfig();
+            alert('✅ 密码修改成功！');
+            updateSettingsUI();
+        }
+
+        // 更新设置页面UI
+        function updateSettingsUI() {
+            const toggle = document.getElementById('passwordToggle');
+            if (toggle) {
+                toggle.classList.toggle('active', config.passwordEnabled);
+            }
+        }
+
         // 切换页面
         function switchTab(tab) {
             // 更新标签样式
@@ -773,6 +1961,10 @@
             } else if (tab === 'rewards') {
                 document.getElementById('rewards-page').classList.add('active');
                 renderRewards();
+            } else if (tab === 'settings') {
+                showSettings();
+            } else if (tab === 'manageChores') {
+                showManageChores();
             }
         }
 
